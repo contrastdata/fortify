@@ -296,6 +296,9 @@ fn windows_package_manager(executable: &Path) -> Option<(&'static str, &'static 
     if path.contains("\\scoop\\apps\\fortify\\") {
         return Some(("Scoop", "scoop update fortify"));
     }
+    if path.contains("\\microsoft\\winget\\packages\\contrastdata.fortify_") {
+        return Some(("WinGet", "winget upgrade --id ContrastData.Fortify --exact"));
+    }
     if path.contains("\\microsoft\\winget\\packages\\embrasureai.fortify_") {
         return Some(("WinGet", "winget upgrade --id EmbrasureAI.Fortify --exact"));
     }
@@ -501,6 +504,18 @@ mod tests {
                 r"C:\Users\me\scoop\apps\embrasure\current\bin\embrasure.exe"
             )),
             Some(("Scoop", "scoop update embrasure"))
+        );
+        assert_eq!(
+            windows_package_manager(Path::new(
+                r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\ContrastData.Fortify_Microsoft.Winget.Source_8wekyb3d8bbwe\fortify-0.6.0-x86_64-pc-windows-msvc\bin\fortify.exe"
+            )),
+            Some(("WinGet", "winget upgrade --id ContrastData.Fortify --exact"))
+        );
+        assert_eq!(
+            windows_package_manager(Path::new(
+                r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\EmbrasureAI.Fortify_Microsoft.Winget.Source_8wekyb3d8bbwe\fortify-0.6.0-x86_64-pc-windows-msvc\bin\fortify.exe"
+            )),
+            Some(("WinGet", "winget upgrade --id EmbrasureAI.Fortify --exact"))
         );
         assert_eq!(
             windows_package_manager(Path::new(

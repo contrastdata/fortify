@@ -90,6 +90,23 @@ try {
         }
     }
 
+    foreach ($id in @('ContrastData.Fortify', 'EmbrasureAI.Fortify', 'EmbrasureAI.Embrasure')) {
+        $versionManifest = Join-Path $manifests "winget\${id}.yaml"
+        $installerManifest = Join-Path $manifests "winget\${id}.installer.yaml"
+        if (-not (Test-Path -LiteralPath $versionManifest) -or -not (Test-Path -LiteralPath $installerManifest)) {
+            throw "Missing WinGet manifests for ${id}."
+        }
+        $versionText = Get-Content -LiteralPath $versionManifest -Raw
+        if ($versionText -notmatch [regex]::Escape("PackageIdentifier: ${id}")) {
+            throw "WinGet version manifest has an unexpected identifier: ${id}"
+        }
+        $installerText = Get-Content -LiteralPath $installerManifest -Raw
+        if ($installerText -notmatch 'PortableCommandAlias: fortify' -or
+            $installerText -notmatch 'PortableCommandAlias: embrasure') {
+            throw "WinGet installer ${id} dropped a command alias."
+        }
+    }
+
     $checksumFile = Join-Path $testRoot 'SHA256SUMS'
     $validHash = 'a' * 64
     Set-Content -LiteralPath $checksumFile -Value "${validHash}  artifact.zip" -Encoding ASCII

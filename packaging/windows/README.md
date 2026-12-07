@@ -20,8 +20,10 @@ After the GitHub release exists:
 
 1. Extract `fortify-<version>-windows-package-manifests.zip`.
 2. Publish `scoop/fortify.json` to `contrastdata/scoop-bucket` as `bucket/fortify.json`.
-3. Submit the three `EmbrasureAI.Fortify.*` files under `winget/` to `microsoft/winget-pkgs` at `manifests/e/EmbrasureAI/Fortify/<version>/`.
-4. Verify `scoop install fortify/fortify` and `winget install --id EmbrasureAI.Fortify --exact` on clean Windows 11 machines.
+3. Submit the three `ContrastData.Fortify.*` files under `winget/` to `microsoft/winget-pkgs` at `manifests/c/ContrastData/Fortify/<version>/`.
+4. Verify `scoop install fortify/fortify` and `winget install --id ContrastData.Fortify --exact` on clean Windows 11 machines.
+
+The manifest bundle still includes `EmbrasureAI.Fortify.*` and `EmbrasureAI.Embrasure.*`. Publish one of those only to update a listing that already uses that package identifier. Each package provides the same `fortify` and `embrasure` portable aliases, so a machine stays on one package ID.
 
 The Scoop manifest contains auto-update metadata for the bucket's release bot. WinGet updates require a new manifest submission.
 

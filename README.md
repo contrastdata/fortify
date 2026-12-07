@@ -29,7 +29,7 @@
   it's useful to you, star the repo so more people find it. We post what we're
   working on at <a href="https://contrastdb.com">contrastdb.com</a>, on
   <a href="https://x.com/contrastdata">X</a> and on
-  <a href="https://www.linkedin.com/company/embrasure/">LinkedIn</a>.
+  <a href="https://www.linkedin.com/company/contrastdata">LinkedIn</a>.
 </sub></p>
 
 Fortify validates dbt pull requests locally against Snowflake, Databricks, and
@@ -213,8 +213,10 @@ scoop install fortify/fortify
 WinGet manifests are generated with each release. After the first WinGet listing is accepted:
 
 ```powershell
-winget install --id EmbrasureAI.Fortify --exact
+winget install --id ContrastData.Fortify --exact
 ```
+
+`EmbrasureAI.Fortify` and `EmbrasureAI.Embrasure` remain the upgrade IDs for installs that already use them. Each WinGet package provides the same `fortify` and `embrasure` commands, so keep a machine on one package ID.
 
 </details>
 
